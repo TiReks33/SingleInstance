@@ -214,11 +214,11 @@ int main(int argc, char * argv[])
         
         printf("Arguments: 1) external program path (shared between pipe's reader and writers" \
     " processes), 2) single argument to external program (unique per each" \
-        " process) to write in IPC pipe (4ex., filepath).\n\nPlease note: 'external" \
+        " process) to write in IPC pipe (4ex., path to document/picture).\n\nPlease note: 'external" \
         " program path' argument have unique (different from other args) backslash ('\\') string parsing logic, supporting explicit space escaping in paths." \
-        " Thismeans that you may provide some (non uniques per processes) flags to" \
+        " This means that you may provide some (non uniques per processes) flags to" \
         " external program path string; for this you must include them together with program" \
-        " pathin one single string, such as:\n\n\"/some path/to/single instance IPC.exe\" \"/some\\\\ path/to/argument\\\\ 1\\\\ to\\\\ external\\\\ program  /some\\\\ other/path/to/argument\\\\ 2\\\\ to\\\\ external\\\\ program\"   \"IPC argument for write to pipe\".\n\nHere are some examples:" \
+        " path in one single string, such as:\n\n\"/some path/to/single instance IPC.exe\" \"/some\\\\ path/to/external\\\\ program   argument\\\\ 1\\\\ to\\\\ external\\\\ program   argument\\\\ 2\\\\ to\\\\ external\\\\ program\"   \"IPC argument for write to pipe\".\n\nHere are some examples:" \
         " \n\n1) *Reader* > \"/home/user/some dir/single_instance\" \"/home/user/some\\\\ dir/gimp-2.10 --new-instance\" \"/home/user/Pictures/Thumb-Icon-RGB-BRC-Site-300.svg\"" \
         " \n  *Writer* > \"/home/user/some dir/single_instance\" \"/home/user/some\\\\ dir/gimp-2.10 --new-instance\" \"/home/user/Pictures/pngimg.com - plus_PNG103.png\";" \
         "\n\n2) *Reader* > \"/home/user/some dir/single_instance\" \"/bin/libreoffice --nologo\" \"/home/user/Documents/mib doc01.odt\"" \

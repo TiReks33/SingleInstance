@@ -1,1 +1,1 @@
-../../CountTime/win32/count_time.h
+../../C_stuffs/CountTime/count_time.h

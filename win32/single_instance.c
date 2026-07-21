@@ -280,11 +280,11 @@ int main(int argc, char * argv[])
 
         printf("Arguments: 1) external program path (shared between pipe's reader and writers" \
                 " processes), 2) single argument to external program (unique per each" \
-                " process) to write in IPC pipe (4ex., filepath).\n\nPlease note: 'external" \
+                " process) to write in IPC pipe (4ex., path to document/picture).\n\nPlease note: 'external" \
                 " program path' argument have unique (different from other args) backslash ('\\') string parsing logic, supporting explicit space escaping in paths." \
                 " This means that you may provide some (non uniques per processes) flags to" \
                 " external program path string; for this you must include them together with program" \
-                " path in one single string, such as:\n\n> \"\\some path\\to\\single instance IPC.exe\" \"\\\\some\\ path\\\\to\\\\argument\\ 1\\ to\\ external\\ program  \\\\some\\ other\\\\path\\\\to\\\\argument\\ 2\\ to\\ external\\ program\"   \"IPC argument for write to pipe\".\n\nHere are some examples:" \
+                " path in one single string, such as:\n\n> \"\\some path\\to\\single instance IPC.exe\" \"\\\\some\\ path\\\\to\\\\external\\ program.exe   argument\\ 1\\ to\\ external\\ program   argument\\ 2\\ to\\ external\\ program\"   \"IPC argument for write to pipe\".\n\nHere are some examples:" \
                 " \n\n1) *Reader* > \"C:\\some fold\\single_instance.exe\" \"C:\\\\Program\\ Files\\\\GIMP\\ 2\\\\bin\\\\gimp-2.10.exe --new-instance\" \"C:\\Users\\Public\\Pictures\\Sample Pictures\\Desert.jpg\"" \
                 " \n   *Writer* > \"C:\\some fold\\single_instance.exe\" \"C:\\\\Program\\ Files\\\\GIMP\\ 2\\\\bin\\\\gimp-2.10.exe --new-instance\" \"C:\\Users\\Public\\Pictures\\Sample Pictures\\Koala.jpg\";" \
                 "\n\n2) *Reader* > \"C:\\some fold\\single_instance.exe\" \"C:\\\\Program\\ Files\\\\Mozilla\\ Firefox\\\\firefox.exe -console\" \"C:\\Users\\Public\\Pictures\\Sample Pictures\\Jellyfish.jpg\"" \
