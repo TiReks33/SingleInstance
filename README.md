@@ -10,6 +10,31 @@ Providing alternative to "Send to" functionality in Windows File Explorer's cont
 ## How it works
 First process creates pid file and lock it ("reader"), passes program's path and first argument to string's container, created read named pipe. Second and other processes of program ("writers") connected to locked pid file (after waiting for their query), connects to pipe, writes another arguments to it, exited. "Reader" accumulates all received data via pipe and call external program with all this arguments.
 
+## Usage
+**Arguments**: 1) external program path (shared between pipe's reader and writers processes), 2) single argument to external program (unique per each process) to write in IPC pipe (4ex., path to document/picture).  
+  
+<ins>**Please note**</ins>: 'external program path' argument have unique (different from other args) backslash ('\\') string parsing logic, supporting **explicit space escaping in paths**. This means that you may provide some (non uniques per processes) flags to external program path string; for this you must include them together with program path in one single string, such as:
+
+### Linux (POSIX)
+> "/some path/to/single instance IPC.exe" "/some\\ path/to/external\\ program   argument\\ 1\\ to\\ external\\ program   argument\\ 2\\ to\\ external\\ program"   "IPC argument for write to pipe"
+
+### Windows
+> "\\some path\\to\\single instance IPC.exe" "\\\\some\\ path\\\\to\\\\external\\ program.exe   argument\\ 1\\ to\\ external\\ program   argument\\ 2\\ to\\ external\\ program"   "IPC argument for write to pipe"
+
+## Examples
+
+### Linux (POSIX)
+1) **\*Reader\*** > "/home/user/some dir/single_instance" "/home/user/some\\\\ dir/gimp-2.10 --new-instance" "/home/user/Pictures/Thumb-Icon-RGB-BRC-Site-300.svg"  
+   **\*Writer\*** > "/home/user/some dir/single_instance" "/home/user/some\\\\ dir/gimp-2.10 --new-instance" "/home/user/Pictures/pngimg.com - plus_PNG103.png"  
+2) **\*Reader\*** > "/home/user/some dir/single_instance" "/bin/libreoffice --nologo" "/home/user/Documents/mib doc01.odt"  
+   **\*Writer\*** > "/home/user/some dir/single_instance" "/bin/libreoffice --nologo" "/home/user/Documents/law 2300 323fz.odt"
+
+### Windows
+1) **\*Reader\*** > "C:\\some fold\\single_instance.exe" "C:\\\\Program\\ Files\\\\GIMP\\ 2\\\\bin\\\\gimp-2.10.exe --new-instance" "C:\\Users\\Public\\Pictures\\Sample Pictures\\Desert.jpg"  
+   **\*Writer\*** > "C:\\some fold\\single_instance.exe" "C:\\\\Program\\ Files\\\\GIMP\\ 2\\\\bin\\\\gimp-2.10.exe --new-instance" "C:\\Users\\Public\\Pictures\\Sample Pictures\\Koala.jpg"
+2) **\*Reader\*** > "C:\\some fold\\single_instance.exe" "C:\\\\Program\\ Files\\\\Mozilla\\ Firefox\\\\firefox.exe -console" "C:\\Users\\Public\\Pictures\\Sample Pictures\\Jellyfish.jpg"  
+   **\*Writer\*** > "C:\\some fold\\single_instance.exe" "C:\\\\Program\\ Files\\\\Mozilla\\ Firefox\\\\firefox.exe -console" "C:\\Users\\Public\\Pictures\\Sample Pictures\\Lighthouse.jpg"  
+
 ## Tips
 
 ### Windows (Explorer.exe)
